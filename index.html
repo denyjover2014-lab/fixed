@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mobile Live Schedule Board - PC Phone Sync Fixed</title>
+  <style>
+    :root{--bg:#0f172a;--bg2:#1e3a8a;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#dbe2ea;--primary:#1d4ed8;--shadow:0 16px 34px rgba(15,23,42,.25);--radius:22px}*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);overflow-x:hidden}.app{width:min(100%,720px);margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 14px max(22px,env(safe-area-inset-bottom))}.hero{color:#fff;padding:16px 4px 12px}.kicker{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);font-size:12px;font-weight:900;text-transform:uppercase}.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.18)}h1{margin:13px 0 6px;font-size:clamp(28px,7vw,42px);line-height:.98;letter-spacing:-.05em}.subtitle{margin:0;color:rgba(255,255,255,.86);font-size:14px;line-height:1.45}.toolbar{position:static;margin:8px 0 14px;padding:12px;border-radius:var(--radius);background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.56);box-shadow:var(--shadow)}.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}.field{display:flex;flex-direction:column;gap:6px;min-width:0}label{font-size:11px;font-weight:900;letter-spacing:.08em;color:#475569;text-transform:uppercase}input,select{width:100%;height:46px;border:1px solid #cbd5e1;border-radius:14px;padding:0 12px;background:#fff;color:var(--text);font-size:15px;outline:none}input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(29,78,216,.12)}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.btn{min-width:0;border:0;border-radius:14px;height:44px;padding:0 13px;font-weight:900;cursor:pointer;background:#dbeafe;color:#1e3a8a}.btn.primary{background:var(--primary);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}.sync{margin-top:9px;color:var(--muted);font-size:12px;text-align:center;line-height:1.35}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0 12px}.tile{padding:12px;border-radius:18px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.16);min-width:0}.tile span{display:block;color:rgba(255,255,255,.76);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.tile strong{display:block;margin-top:5px;font-size:23px;line-height:1}.clock strong{font-family:"Courier New",monospace;font-size:clamp(18px,4.6vw,25px);white-space:nowrap;letter-spacing:-.06em}.clock em{display:block;margin-top:5px;color:rgba(255,255,255,.78);font-size:10px;font-style:normal;font-weight:900;text-transform:uppercase}.list{display:grid;gap:12px;max-height:min(68vh,760px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 4px 8px 0;scrollbar-width:thin;scrollbar-color:rgba(191,219,254,.95) rgba(255,255,255,.14)}.list::-webkit-scrollbar{width:10px}.list::-webkit-scrollbar-track{background:rgba(255,255,255,.14);border-radius:999px}.list::-webkit-scrollbar-thumb{background:rgba(191,219,254,.95);border-radius:999px;border:2px solid rgba(15,23,42,.18)}.card{background:var(--card);border:1px solid rgba(255,255,255,.65);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer}.card.open{border-color:#93c5fd}.band{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 15px;background:linear-gradient(135deg,#eff6ff,#fff);border-bottom:1px solid var(--border)}.date{color:var(--muted);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.time{margin-top:3px;font-size:21px;font-weight:900;letter-spacing:-.02em}.hint{color:var(--muted);font-size:12px;font-weight:900;margin-top:4px}.badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900}.status-ongoing{background:#fef3c7;color:#92400e}.status-completed{background:#ede9fe;color:#5b21b6}.status-cancelled{background:#fee2e2;color:#991b1b}.status-approved{background:#dcfce7;color:#166534}.priority-emergency{background:#fee2e2;color:#991b1b}.priority-field-operation,.priority-logistic{background:#fef3c7;color:#92400e}.priority-routine,.priority-administrative-support{background:#e5e7eb;color:#374151}.details{padding:15px}.office{margin:0 0 5px;font-size:20px;font-weight:900;letter-spacing:-.03em}.purpose{margin:0 0 13px;color:#334155;font-size:14px;line-height:1.4}.route{padding:12px;border-radius:16px;background:#f8fafc;border:1px solid var(--border);font-size:14px;line-height:1.45;margin-bottom:12px}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.meta{padding:11px;border-radius:16px;background:#fff;border:1px solid var(--border);min-width:0}.meta span{display:block;color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;margin-bottom:4px}.meta strong{display:block;font-size:14px;overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:8px}.more{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1}.card.open .more{display:block}.expand{width:100%;margin-top:12px;border-radius:14px;background:#eff6ff;color:#1e3a8a;font-size:12px;font-weight:900;padding:10px;text-align:center}.empty{text-align:center;color:#e2e8f0;border:1px dashed rgba(255,255,255,.35);border-radius:var(--radius);padding:28px 18px;background:rgba(255,255,255,.08)}.empty strong{display:block;color:#fff;font-size:18px;margin-bottom:6px}.pager{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0 8px;padding:10px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}.page-info{color:#fff;font-size:12px;font-weight:900;text-align:center;line-height:1.35;min-width:96px}.page-info span{display:block;margin-top:4px;color:rgba(226,232,240,.84);font-weight:700}.footer{color:rgba(255,255,255,.75);text-align:center;font-size:12px;line-height:1.4;padding:18px 8px 4px}@media(max-width:430px){.filter-grid,.meta-grid{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.page-info{order:-1}.clock strong{font-size:22px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero"><div class="kicker"><span class="dot"></span> View Only</div><h1>Live Schedule Board</h1><p class="subtitle">Mobile display for team vehicle trips. This version fixes PC-to-phone ID matching and reads the same shared schedule source as the PC.</p></section>
+    <section class="toolbar" aria-label="Schedule filters"><div class="filter-grid"><div class="field"><label for="dateFilter">Date</label><input type="date" id="dateFilter" /></div><div class="field"><label for="statusFilter">Status</label><select id="statusFilter"><option value="all">All trips</option><option value="Ongoing">Ongoing</option><option value="Completed">Done / Completed</option><option value="Cancelled">Cancelled</option></select></div><div class="field wide"><label for="manualDriverFilter">Manual Driver Name</label><input type="search" id="manualDriverFilter" placeholder="Manual/preferred or assigned driver" autocomplete="off" /></div><div class="field wide"><label for="searchFilter">Search</label><input type="search" id="searchFilter" placeholder="Office, vehicle, plate, route, purpose, tracking no." autocomplete="off" /></div></div><div class="actions"><button type="button" class="btn" id="todayBtn">Today</button><button type="button" class="btn" id="allTripsBtn">All Trips</button><button type="button" class="btn primary" id="refreshBtn">Refresh</button></div><div class="sync" id="syncText">Loading schedule data...</div></section>
+    <section class="dashboard" aria-label="Dashboard summary"><div class="tile"><span>Showing</span><strong id="showingCount">0</strong></div><div class="tile"><span>Ongoing</span><strong id="ongoingCount">0</strong></div><div class="tile"><span>Done</span><strong id="doneCount">0</strong></div><div class="tile clock"><span>Digital Time</span><strong id="digitalTime">--:--:--</strong><em id="digitalDate">Loading</em></div></section>
+    <section class="list" id="scheduleList" aria-live="polite"></section>
+    <section class="pager" aria-label="Trip page controls"><button type="button" class="btn" id="prevPageBtn">Previous</button><div class="page-info" id="pageInfo">Page 1 of 1<span id="sourceInfo">Local data</span></div><button type="button" class="btn" id="nextPageBtn">Next</button></section>
+    <div class="footer">LGU Iloilo City Team Vehicle Scheduling System • PC and phone must open the same hosted shared web-app URL for live matching data.</div>
+  </main>
+  <script>
+    const STORAGE_KEY='lgu_vehicle_scheduling_state_v1';
+    const CACHE_KEY='lgu_vehicle_shared_schedule_cache_v2';
+    const GOOGLE_EXPORT_URL_KEY='lgu_vehicle_google_export_url';
+    const SHARED_APP_URL='https://script.google.com/macros/s/AKfycbw2UGMuJIH4eHuHikVUZWCEqSJI7rQVIM1OFU0tJDqsNsecs5bGQpv8F4OJuj0OaUagXw/exec';
+    const PAGE_SIZE=10;
+    const state={requests:[],schedules:[],vehicles:[],lastSource:'shared',lastSync:'',syncOk:false};
+    let currentPage=1;
+    function el(id){return document.getElementById(id)}
+    function safe(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+    function clean(v){return String(v==null?'':v).trim().toLowerCase()}
+    function statusKey(status){const n=clean(status).replace(/[\s_]+/g,'-');if(!n||n==='approved'||n==='on-going'||n==='ongoing'||n==='in-progress'||n==='for-dispatch')return'Ongoing';if(n==='done'||n==='complete'||n==='completed'||n==='finished')return'Completed';if(n==='cancelled'||n==='canceled'||n==='rejected')return'Cancelled';return status||'Ongoing'}
+    function getSharedAppUrl(){
+      const p=new URLSearchParams(location.search);
+      const fromUrl=(p.get('api')||p.get('shared')||p.get('src')||'').trim();
+      if(fromUrl){
+        localStorage.setItem(GOOGLE_EXPORT_URL_KEY,fromUrl);
+        return fromUrl;
+      }
+      return(localStorage.getItem(GOOGLE_EXPORT_URL_KEY)||SHARED_APP_URL).trim()||SHARED_APP_URL;
+    }
+    function firstArray(src,names){for(const name of names){if(Array.isArray(src&&src[name]))return src[name]}return[]}
+    function normalizePayload(payload){
+      const src=payload||{};
+      const nested=src.state||src.data||src.payload||src.result||src;
+      const requests=firstArray(nested,['requests','requestList','tripRequests','scheduleRequests','approvedRequests']);
+      const schedules=firstArray(nested,['schedules','scheduleList','trips','tripSchedules','dispatches','assignments']);
+      const vehicles=firstArray(nested,['vehicles','vehicleList','fleet','cars']);
+      return{requests:requests.map(r=>({...r})),schedules:schedules.map(s=>({...s,status:statusKey(s&&s.status)})),vehicles:vehicles.map(v=>({...v}))}
+    }
+    function applyPayload(payload,source){
+      const n=normalizePayload(payload);
+      state.requests=n.requests;state.schedules=n.schedules;state.vehicles=n.vehicles;
+      state.lastSource=source||'shared-cache';
+      if(source==='shared'){
+        state.syncOk=true;
+        state.lastSync=new Date().toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit',second:'2-digit'});
+        try{localStorage.setItem(CACHE_KEY,JSON.stringify(n));}catch(e){}
+      }
+      currentPage=1;renderBoard();
+    }
+    function sameId(a,b){return String(a==null?'':a).trim()===String(b==null?'':b).trim()}
+    function pick(obj,names){for(const name of names){if(obj&&obj[name]!=null&&String(obj[name]).trim()!=='')return obj[name]}return''}
+    function getRequest(id){return state.requests.find(r=>sameId(r.id,id)||sameId(r.requestId,id)||sameId(r.trackingNumber,id))||null}
+    function getVehicle(id){return state.vehicles.find(v=>sameId(v.id,id)||sameId(v.vehicleId,id)||sameId(v.plateNo,id)||sameId(v.plate,id))||null}
+    function parseTripStops(value){if(Array.isArray(value))return value.map(x=>String(x||'').trim()).filter(Boolean);return String(value||'').split(/\n|,|\|/).map(x=>x.trim()).filter(Boolean)}
+    function routeText(r){if(!r)return'-';const chain=[String(r.fromLocation||'').trim(),...parseTripStops(r.tripStops),String(r.toLocation||'').trim()].filter(Boolean);return chain.length?chain.join(' -> '):(r.destination||'-')}
+    function calcEnd(start,dur){if(!/^\d{2}:\d{2}$/.test(String(start||'')))return start||'';const p=start.split(':').map(Number),mins=p[0]*60+p[1]+Number(dur||0)*60,h=Math.floor((mins%(24*60))/60),m=mins%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+    function formatDate(d){if(!d)return'-';const raw=String(d).trim(),dt=new Date(/^\d{4}-\d{2}-\d{2}$/.test(raw)?raw+'T00:00:00':raw);return isNaN(dt.getTime())?raw:dt.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+    function formatTime(v){if(!v)return'-';const s=String(v).trim();if(/^\d{2}:\d{2}$/.test(s)){const p=s.split(':').map(Number),d=new Date();d.setHours(p[0],p[1],0,0);return d.toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit',hour12:true})}const x=new Date(s);return isNaN(x.getTime())?s:x.toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit',hour12:true})}
+    function statusClass(s){return'status-'+clean(statusKey(s)).replace(/\s+/g,'-')}
+    function priorityClass(p){return'priority-'+String(p||'routine').toLowerCase().replace(/\s+/g,'-')}
+    function driverText(s,r){return[s&&s.driver,s&&s.assignedDriver,s&&s.driverName,r&&r.manualDriverName,r&&r.preferredDriver,r&&r.driverName,r&&r.manualDriver,r&&r.nameOfDriver,r&&r.assignedDriver].filter(Boolean).join(' ')}
+    function loadLocal(){
+      const raw=localStorage.getItem(CACHE_KEY)||localStorage.getItem(STORAGE_KEY);
+      if(!raw){applyPayload({},'shared-cache');return false}
+      try{applyPayload(JSON.parse(raw),'shared-cache');return true}catch(e){applyPayload({},'shared-cache');return false}
+    }
+    function parseJson(raw){
+      const txt=String(raw||'').trim();
+      if(!txt)return{};
+      try{return JSON.parse(txt)}catch(e){}
+      const match=txt.match(/^[\w$]+\((.*)\);?$/s);
+      if(match){try{return JSON.parse(match[1])}catch(e){}}
+      return{};
+    }
+    async function fetchWithTimeout(url,options){
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),18000);
+      try{return await fetch(url,{...options,signal:controller.signal})}
+      finally{clearTimeout(timer)}
+    }
+    async function readSharedState(){
+      const url=getSharedAppUrl();
+      const postRes=await fetchWithTimeout(url,{method:'POST',mode:'cors',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getState',t:Date.now()})});
+      let body=parseJson(await postRes.text());
+      if(postRes.ok&&body&&body.ok!==false&&(body.state||body.data||body.requests||body.schedules))return body;
+      const sep=url.includes('?')?'&':'?';
+      const getRes=await fetchWithTimeout(url+sep+'action=getState&t='+Date.now(),{method:'GET',mode:'cors',cache:'no-store',redirect:'follow'});
+      body=parseJson(await getRes.text());
+      if(getRes.ok&&body&&body.ok!==false&&(body.state||body.data||body.requests||body.schedules))return body;
+      throw new Error('Shared app did not return schedule JSON');
+    }
+    async function refreshShared(manual=false){
+      el('syncText').textContent=manual?'Refreshing shared PC + phone schedule...':'Loading shared PC + phone schedule...';
+      try{
+        const body=await readSharedState();
+        applyPayload(body.state||body.data||body,'shared');
+        el('syncText').textContent='Synced with the same shared schedule used by PC and phone at '+state.lastSync;
+      }catch(e){
+        if(!state.schedules.length)loadLocal();
+        state.syncOk=false;
+        el('syncText').textContent=(manual?'Shared refresh failed. ':'Shared sync unavailable. ')+'Both PC and phone must open the same hosted web-app URL. Showing last saved shared copy only.';
+        renderBoard();
+      }
+    }
+    function rows(){
+      const scheduleRows=state.schedules.map(schedule=>{
+        const requestId=pick(schedule,['requestId','reqId','request_id','request','trackingNumber','trackingNo']);
+        const vehicleId=pick(schedule,['vehicleId','vehicle_id','vehicle','assignedVehicleId','plateNo','plate']);
+        const requestObj=(schedule.request&&typeof schedule.request==='object')?schedule.request:getRequest(requestId);
+        const vehicleObj=(schedule.vehicle&&typeof schedule.vehicle==='object')?schedule.vehicle:getVehicle(vehicleId);
+        return{schedule,request:requestObj,vehicle:vehicleObj};
+      }).filter(x=>x.request);
+      if(scheduleRows.length)return scheduleRows;
+      return state.requests.map(r=>{
+        const vehicleId=pick(r,['vehicleId','assignedVehicleId','vehicle_id','plateNo','manualPlateNo']);
+        const schedule={requestId:r.id||r.requestId||r.trackingNumber,status:statusKey(r.status||r.tripStatus||r.approvalStatus),driver:r.driver||r.assignedDriver||r.manualDriverName||r.preferredDriver||''};
+        return{schedule,request:r,vehicle:getVehicle(vehicleId)};
+      });
+    }
+    function visibleRows(){const date=el('dateFilter').value,status=el('statusFilter').value,driver=clean(el('manualDriverFilter').value),search=clean(el('searchFilter').value);return rows().filter(x=>!date||x.request.dateNeeded===date).filter(x=>status==='all'||statusKey(x.schedule.status)===status).filter(x=>!driver||clean(driverText(x.schedule,x.request)).includes(driver)).filter(x=>{if(!search)return true;const hay=[x.request.trackingNumber,x.request.office,x.request.requestingOfficer,x.request.purpose,routeText(x.request),x.vehicle&&x.vehicle.name,x.vehicle&&x.vehicle.plateNo,x.vehicle&&x.vehicle.type,driverText(x.schedule,x.request),x.request.manualVehicleName,x.request.manualPlateNo,statusKey(x.schedule.status),x.request.priority].filter(Boolean).join(' ');return clean(hay).includes(search)}).sort((a,b)=>String((a.request.dateNeeded||'')+'T'+(a.request.timeNeeded||'00:00')).localeCompare(String((b.request.dateNeeded||'')+'T'+(b.request.timeNeeded||'00:00'))))}
+    function renderBoard(){const list=el('scheduleList'),visible=visibleRows(),date=el('dateFilter').value,base=rows().filter(x=>!date||x.request.dateNeeded===date),pages=Math.max(1,Math.ceil(visible.length/PAGE_SIZE));currentPage=Math.min(Math.max(1,currentPage),pages);const pageItems=visible.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);el('showingCount').textContent=visible.length;el('ongoingCount').textContent=base.filter(x=>statusKey(x.schedule.status)==='Ongoing').length;el('doneCount').textContent=base.filter(x=>statusKey(x.schedule.status)==='Completed').length;el('pageInfo').innerHTML='Page '+currentPage+' of '+pages+' • '+visible.length+' trip'+(visible.length===1?'':'s')+'<span id="sourceInfo">Source: '+(state.lastSource==='shared'?'Shared PC + phone data':'Last saved shared copy')+(state.lastSync?' • '+state.lastSync:'')+'</span>';el('prevPageBtn').disabled=currentPage<=1;el('nextPageBtn').disabled=currentPage>=pages;if(!visible.length){list.innerHTML='<div class="empty"><strong>No trips to show</strong><div>Tap All Trips or Refresh, then adjust date, status, driver, or search.</div></div>';return}list.innerHTML=pageItems.map(x=>{const s=x.schedule,r=x.request,v=x.vehicle,end=calcEnd(r.timeNeeded,r.duration),st=statusKey(s.status);return '<article class="card" tabindex="0" role="button"><div class="band"><div><div class="date">'+safe(formatDate(r.dateNeeded))+'</div><div class="time">'+safe(formatTime(r.timeNeeded))+' - '+safe(formatTime(end))+'</div><div class="hint">Tap card for more details</div></div><span class="badge '+statusClass(st)+'">'+safe(st)+'</span></div><div class="details"><h2 class="office">'+safe(r.office||'-')+'</h2><p class="purpose">'+safe(r.purpose||'-')+'</p><div class="route">'+safe(routeText(r))+'</div><div class="meta-grid"><div class="meta"><span>Vehicle</span><strong>'+safe(v?v.name:'-')+'</strong></div><div class="meta"><span>Plate No.</span><strong>'+safe(v?v.plateNo:'-')+'</strong></div><div class="meta"><span>Assigned Driver</span><strong>'+safe(s.driver||'-')+'</strong></div><div class="meta"><span>Manual Driver</span><strong>'+safe(r.manualDriverName||'-')+'</strong></div></div><div class="chips"><span class="badge '+priorityClass(r.priority)+'">'+safe(r.priority||'Routine')+'</span><span class="badge status-approved">'+safe(r.duration||0)+' hr'+(Number(r.duration)===1?'':'s')+'</span></div><div class="more"><div class="meta-grid"><div class="meta"><span>Tracking</span><strong>'+safe(r.trackingNumber||'-')+'</strong></div><div class="meta"><span>Officer</span><strong>'+safe(r.requestingOfficer||'-')+'</strong></div><div class="meta"><span>Passengers</span><strong>'+safe(r.passengers||'-')+'</strong></div><div class="meta"><span>Vehicle Type</span><strong>'+safe(r.vehicleType||(v?v.type:'-')||'-')+'</strong></div><div class="meta"><span>Manual Vehicle</span><strong>'+safe(r.manualVehicleName||'-')+'</strong></div><div class="meta"><span>Manual Plate</span><strong>'+safe(r.manualPlateNo||'-')+'</strong></div></div></div><div class="expand">Tap to expand / collapse</div></div></article>'}).join('');list.scrollTop=0}
+    function resetPage(){currentPage=1;renderBoard()}
+    function setToday(){el('dateFilter').value=new Date().toISOString().slice(0,10);el('statusFilter').value='all';resetPage()}
+    function allTrips(){el('dateFilter').value='';el('statusFilter').value='all';el('manualDriverFilter').value='';el('searchFilter').value='';resetPage()}
+    function debounce(fn,delay=160){let t;return()=>{clearTimeout(t);t=setTimeout(fn,delay)}}
+    function clock(){const n=new Date();el('digitalTime').textContent=n.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});el('digitalDate').textContent=n.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})}
+    el('dateFilter').addEventListener('change',resetPage);el('statusFilter').addEventListener('change',resetPage);el('manualDriverFilter').addEventListener('input',debounce(resetPage));el('searchFilter').addEventListener('input',debounce(resetPage));el('todayBtn').addEventListener('click',setToday);el('allTripsBtn').addEventListener('click',allTrips);el('refreshBtn').addEventListener('click',()=>refreshShared(true));el('prevPageBtn').addEventListener('click',()=>{if(currentPage>1){currentPage--;renderBoard()}});el('nextPageBtn').addEventListener('click',()=>{currentPage++;renderBoard()});el('scheduleList').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('open')});clock();setInterval(clock,1000);allTrips();loadLocal();refreshShared(false);setInterval(()=>refreshShared(false),10000);
+  </script>
+</body>
+</html>
